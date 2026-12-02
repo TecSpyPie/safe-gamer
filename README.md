@@ -25,7 +25,7 @@ Most people don't get "hacked" out of nowhere — they get **tricked** (a fake l
 
 ## Download the PC checker
 
-Grab `SafeGamerCheck.exe` from the [latest release](../../releases/latest). Double-click it; your browser opens a local page that scans your PC. Close the little window when you're done.
+Download **[`SafeGamerCheck.exe`](dist/SafeGamerCheck.exe?raw=true)** (Windows). Double-click it; your browser opens a local page that scans your PC. Close the little window when you're done.
 
 **Heads-up:** the Windows file isn't code-signed yet, so Windows may show a "Windows protected your PC" warning — click **More info → Run anyway**. That's exactly why this project is open source: you (or anyone) can read every line here and build it yourself, so you never have to take a random `.exe` on trust. (Ironically, "don't run unsigned software you can't verify" is one of the things Safe Gamer teaches — so the source being open is the point.)
 

@@ -1,6 +1,6 @@
-# Binaries are published as GitHub Releases, not committed to the repo.
+# Build artifacts are ignored, except the published Windows download in dist/.
 *.exe
-desktop/SafeGamerCheck.exe
+!dist/SafeGamerCheck.exe
 desktop/sgcheck
 sgcheck
 
