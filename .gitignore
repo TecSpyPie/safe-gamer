@@ -1,0 +1,10 @@
+# Binaries are published as GitHub Releases, not committed to the repo.
+*.exe
+desktop/SafeGamerCheck.exe
+desktop/sgcheck
+sgcheck
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+node_modules/

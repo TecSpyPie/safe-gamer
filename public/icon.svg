@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Safe Gamer shield">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#46e49b"/>
+      <stop offset="1" stop-color="#35d08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b1220"/>
+  <path d="M32 9l17 6v13c0 12-7.6 20.4-17 24-9.4-3.6-17-12-17-24V15z" fill="url(#g)"/>
+  <path d="M24 32.5l6 6 11-12.5" fill="none" stroke="#04121a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

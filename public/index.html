@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Safe Gamer — protect yourself from scams and attacks</title>
+<meta name="description" content="A free, friendly tool to help gamers protect their accounts and PCs from scams, phishing and attacks. Nothing is sent anywhere.">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<header class="top">
+  <h1>🛡️ Safe Gamer</h1>
+  <p class="tag">Simple steps to keep your accounts and PC safe from scams and attacks. Free, and nothing you type here ever leaves your device.</p>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <button type="button" class="tab" data-tab="check" aria-selected="true">✅ My checklist</button>
+  <button type="button" class="tab" data-tab="phish">🔗 Check a link</button>
+  <button type="button" class="tab" data-tab="quiz">🎯 Spot the fake</button>
+  <button type="button" class="tab" data-tab="pw">🔑 Password check</button>
+  <button type="button" class="tab" data-tab="acct">🔐 Secure my accounts</button>
+  <button type="button" class="tab" data-tab="recover">🚑 Been hacked?</button>
+</nav>
+
+<main class="wrap">
+  <!-- CHECKLIST -->
+  <section class="panel" id="tab-check">
+    <h2>Your safety checklist</h2>
+    <p class="hint">Tick each one as you do it. Your progress is saved on this device only. Pick what you play on to see the steps that apply to you.</p>
+    <div class="platform" role="group" aria-label="Your platform">
+      <button type="button" class="pbtn" data-plat="pc">💻 PC</button>
+      <button type="button" class="pbtn" data-plat="xbox">🎮 Xbox</button>
+      <button type="button" class="pbtn" data-plat="playstation">🎮 PlayStation</button>
+    </div>
+    <p class="progress" id="progress" role="status"></p>
+    <ul id="checklist" class="checklist"></ul>
+  </section>
+
+  <!-- PHISHING INSPECTOR -->
+  <section class="panel" id="tab-phish" hidden>
+    <h2>Check a link before you click</h2>
+    <p class="hint">Paste a link (for example from a message or email) and this shows the <b>real</b> website it goes to, so a fake can't hide behind official-looking words. It works out the address on your device — the link is never opened or sent anywhere.</p>
+    <form id="phishForm" autocomplete="off">
+      <label class="sr" for="urlInput">Link to check</label>
+      <input id="urlInput" type="text" inputmode="url" placeholder="Paste a link, e.g. xbox.com.account-verify.ru/login">
+      <button type="submit" class="btn">Check it</button>
+    </form>
+    <div id="phishResult" class="result" hidden></div>
+    <p class="small">This checks how a link is built. It can spot look-alike and disguised addresses, but it can't promise a site is safe — when in doubt, go to the official app or website yourself.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="tab-quiz" hidden>
+    <h2>Spot the fake</h2>
+    <p class="hint">Real or scam? Train your eye on the kinds of links attackers really use. Tap your answer.</p>
+    <div id="quizCard" class="quizcard"></div>
+    <p class="progress" id="quizScore" role="status"></p>
+    <button type="button" class="btn" id="quizRestart" hidden>Start again</button>
+  </section>
+
+  <!-- PASSWORD -->
+  <section class="panel" id="tab-pw" hidden>
+    <h2>How strong is a password?</h2>
+    <p class="hint">Type a password (or try one out) to see how strong it is and why. This runs entirely on your device — <b>nothing is sent anywhere, and nothing is saved</b>. Don't type a password you use on a shared or public computer.</p>
+    <label class="sr" for="pwInput">Password to test</label>
+    <div class="pwrow">
+      <input id="pwInput" type="password" placeholder="Type a password to test it" autocomplete="off">
+      <button type="button" class="btn ghost" id="pwShow" aria-pressed="false">Show</button>
+    </div>
+    <div class="meter"><div id="pwBar" class="bar"></div></div>
+    <p id="pwVerdict" class="verdict"></p>
+    <ul id="pwNotes" class="notes"></ul>
+  </section>
+
+  <!-- ACCOUNTS -->
+  <section class="panel" id="tab-acct" hidden>
+    <h2>Secure my accounts</h2>
+    <p class="hint">Turning on 2-step verification (2FA) is the most important thing you can do. Here's where to do it for each platform.</p>
+    <div id="accounts" class="accounts"></div>
+  </section>
+
+  <!-- RECOVER -->
+  <section class="panel" id="tab-recover" hidden>
+    <h2>Think you've been hacked? Do this now</h2>
+    <p class="hint">If an account's been stolen or you clicked something you shouldn't have, work through these in order. Speed matters — the sooner you lock things down, the less damage.</p>
+    <ol id="recover" class="steps"></ol>
+    <p class="small">If money has been taken, contact your bank straight away and report it to <a href="https://www.actionfraud.police.uk/" target="_blank" rel="noopener noreferrer">Action Fraud</a> (UK).</p>
+  </section>
+
+  <footer class="foot">
+    <p><b>Safe Gamer is free and open.</b> It gives plain-English advice and checks that run on your own device. It doesn't scan your computer or replace your antivirus — Windows Defender already does that. It makes <i>you</i> harder to trick, which is how most attacks actually get stopped.</p>
+    <p class="small">In the UK you can report scams to <a href="https://www.actionfraud.police.uk/" target="_blank" rel="noopener noreferrer">Action Fraud</a>. If an account is already stolen, use the platform's official "recover my account" page straight away.</p>
+  </footer>
+</main>
+
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
