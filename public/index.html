@@ -38,6 +38,7 @@
   <button type="button" class="tab" data-tab="quiz">🎯 Spot the fake</button>
   <button type="button" class="tab" data-tab="pw">🔑 Password check</button>
   <button type="button" class="tab" data-tab="acct">🔐 Secure my accounts</button>
+  <button type="button" class="tab" data-tab="vpn">🌐 Set up a VPN</button>
   <button type="button" class="tab" data-tab="recover">🚑 Been hacked?</button>
   <button type="button" class="tab" data-tab="report">🚨 Report it</button>
 </nav>
@@ -99,6 +100,34 @@
     <div id="accounts" class="accounts"></div>
   </section>
 
+  <!-- VPN -->
+  <section class="panel" id="tab-vpn" hidden>
+    <h2>Set up a VPN (hide your IP)</h2>
+    <p class="hint">A VPN hides your real IP address and encrypts your connection, so other players can't grab your IP to knock you offline. Safe Gamer can't be a VPN itself — but here's how to set up your own, safely.</p>
+    <div class="ipnote">ℹ️ You mainly need this for peer-to-peer games where players can see each other's IPs, or on public Wi-Fi. Normal Xbox/PlayStation online play runs through their servers, so your IP isn't exposed to other players there anyway.</div>
+
+    <h3 class="rsub">⚠️ The one rule that matters most: avoid "free" VPNs</h3>
+    <p>Loads of free VPNs make their money by logging and selling your browsing data, injecting ads, or worse — that's the exact opposite of safety. If you're not paying for it, you're often the product. A trustworthy VPN is worth a few pounds a month.</p>
+
+    <h3 class="rsub">How to pick a safe one</h3>
+    <ul class="steps">
+      <li class="step"><b>Independently audited "no-logs"</b> — the good providers pay outside firms to prove they don't keep records of what you do.</li>
+      <li class="step"><b>Paid, from an established company</b> with a clear, plain privacy policy.</li>
+      <li class="step"><b>Modern and fast</b> — offers the WireGuard protocol, and apps for your PC, phone and console.</li>
+    </ul>
+
+    <h3 class="rsub">The easy way</h3>
+    <p>Choose a reputable paid VPN, install their app on your device, and switch it on when you game. Done. Compare <i>independently-audited, no-log</i> services rather than clicking the first "best free VPN" advert you see.</p>
+
+    <h3 class="rsub">Your own VPN (for the techy)</h3>
+    <p>Want no third party involved at all? Run your own:</p>
+    <ul class="steps">
+      <li class="step"><b>Your router</b> — many routers have a built-in VPN server (OpenVPN or WireGuard). Switch it on and connect back through your own home connection.</li>
+      <li class="step"><b>A cheap server</b> — set up <b>WireGuard</b> (free and open source) on a low-cost VPS. The most private option since you control it, but it's a weekend project.</li>
+    </ul>
+    <p class="small">A VPN hides your IP, but it's not a magic shield — you still need 2FA, strong passwords and the rest of your checklist. And a VPN can't stop phishing: spotting the fake is still down to you.</p>
+  </section>
+
   <!-- RECOVER -->
   <section class="panel" id="tab-recover" hidden>
     <h2>Think you've been hacked? Do this now</h2>
@@ -152,6 +181,6 @@
 </main>
 
 <script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

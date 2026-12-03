@@ -24,7 +24,7 @@
   /* ---------- tabs ---------- */
   function showTab(name) {
     for (const b of document.querySelectorAll(".tab")) b.setAttribute("aria-selected", String(b.dataset.tab === name));
-    for (const id of ["check", "phish", "quiz", "pw", "acct", "recover", "report"]) $("tab-" + id).hidden = id !== name;
+    for (const id of ["check", "phish", "quiz", "pw", "acct", "vpn", "recover", "report"]) $("tab-" + id).hidden = id !== name;
     if (name === "quiz") startQuiz();
   }
   document.getElementById("tabs").addEventListener("click", (e) => {
