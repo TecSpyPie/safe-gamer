@@ -101,9 +101,45 @@ window.SG_DATA = (function () {
     { title: "Report it", detail: "Use the platform's report tool, and in the UK you can report fraud to Action Fraud (actionfraud.police.uk)." },
   ];
 
+  // Reporting an attack or scam. Pick what happened, and it points to the right official channel.
+  // UK-focused (Report Fraud replaced Action Fraud on 4 Dec 2025). Nothing here is sent anywhere.
+  const REPORT_SITUATIONS = [
+    { id: "message", label: "A scam message or fake offer", channels: ["platform", "reportfraud", "ncsc"],
+      note: "Don't reply or click anything. Screenshot it first (evidence), then report and block them." },
+    { id: "phish", label: "A fake login or phishing link", channels: ["platform", "reportfraud", "ncsc"],
+      note: "If you typed your password into it, change that password now and turn on 2FA before anything else." },
+    { id: "account", label: "My account was hacked or stolen", channels: ["platform", "reportfraud"],
+      note: "Use the platform's official 'recover my account' page first, then report it." },
+    { id: "money", label: "Money or payment details were taken", channels: ["bank159", "reportfraud"],
+      note: "Contact your bank immediately — the sooner you call, the better the chance of stopping it." },
+    { id: "threats", label: "Threats, harassment or blackmail", channels: ["police", "platform"],
+      note: "If you or someone else is in danger right now, call 999. Keep the messages as evidence — don't delete them." },
+    { id: "ddos", label: "Knocked offline / 'I've got your IP' threats", channels: ["platform", "reportfraud", "isp"],
+      note: "They almost certainly can't really target you (attacks come from botnets, and any 'IP' is usually a VPN). Report it and tell your internet provider." },
+    { id: "child", label: "A child is being targeted or groomed", channels: ["ceop", "police"],
+      note: "Report it to CEOP. If a child is in immediate danger, call 999 right away." },
+  ];
+
+  const REPORT_CHANNELS = {
+    reportfraud: { name: "Report Fraud (police)", who: "England, Wales & NI", action: "Report online or call 0300 123 2040", url: "https://www.reportfraud.police.uk/",
+      detail: "The UK's national fraud & cybercrime reporting centre (this replaced Action Fraud in December 2025). You'll get a crime reference number. In Scotland, call Police Scotland on 101 instead." },
+    bank159: { name: "Your bank — dial 159", who: "If money or card details are involved", action: "Dial 159", url: "https://stopscamsuk.org.uk/159",
+      detail: "“Stop, hang up, call 159” connects you safely to your own bank's fraud line. Do this straight away if you've paid a scammer or shared card details." },
+    platform: { name: "The platform's own report tool", who: "Steam, Xbox, PlayStation, Discord, etc.", action: "Use the in-app Report / Block button", url: "",
+      detail: "Report the message or profile using the app or site's own Report button, then block them. This is what gets scammers banned, and it's often the fastest result." },
+    ncsc: { name: "Report the scam itself", who: "Scam emails, texts & websites", action: "Forward emails to report@phishing.gov.uk · forward texts to 7726", url: "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-website",
+      detail: "Forward scam emails to report@phishing.gov.uk and scam texts to 7726 (free). You can report scam websites to the NCSC too — they get fakes taken down." },
+    police: { name: "The police", who: "Threats, harassment or danger", action: "999 emergency · 101 non-emergency", url: "",
+      detail: "Call 999 if you or someone else is in immediate danger. Use 101 for non-emergencies, or report online to your local force." },
+    ceop: { name: "CEOP (child safety)", who: "A child being targeted or groomed", action: "Report to CEOP online", url: "https://www.ceop.police.uk/safety-centre/",
+      detail: "Report child sexual abuse, grooming or exploitation online to CEOP, part of the National Crime Agency. If a child is in immediate danger, call 999." },
+    isp: { name: "Your internet provider", who: "Repeated DDoS / being knocked offline", action: "Contact your ISP's support", url: "",
+      detail: "Tell your internet provider — they can sometimes change your IP address or add protection. Keeping your router firewall on and using a VPN helps too." },
+  };
+
   const COMMON_PASSWORDS = ["123456", "password", "123456789", "12345678", "qwerty", "111111",
     "123123", "abc123", "password1", "iloveyou", "admin", "letmein", "welcome", "monkey", "dragon",
     "football", "gamer", "minecraft", "fortnite", "xbox", "playstation", "roblox", "pokemon"];
 
-  return { CHECKLIST, ACCOUNTS, QUIZ, RECOVER, COMMON_PASSWORDS };
+  return { CHECKLIST, ACCOUNTS, QUIZ, RECOVER, REPORT_SITUATIONS, REPORT_CHANNELS, COMMON_PASSWORDS };
 })();

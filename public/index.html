@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Free tool to help gamers avoid scams and account hacks. No sign-up, nothing tracked, open source.">
 <meta name="twitter:image" content="https://safe-gamer.ample.run/og.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -39,6 +39,7 @@
   <button type="button" class="tab" data-tab="pw">🔑 Password check</button>
   <button type="button" class="tab" data-tab="acct">🔐 Secure my accounts</button>
   <button type="button" class="tab" data-tab="recover">🚑 Been hacked?</button>
+  <button type="button" class="tab" data-tab="report">🚨 Report it</button>
 </nav>
 
 <main class="wrap">
@@ -106,6 +107,43 @@
     <p class="small">If money has been taken, contact your bank straight away and report it to <a href="https://www.actionfraud.police.uk/" target="_blank" rel="noopener noreferrer">Action Fraud</a> (UK).</p>
   </section>
 
+  <!-- REPORT -->
+  <section class="panel" id="tab-report" hidden>
+    <h2>Report an attack or scam</h2>
+    <p class="hint">Reporting is how scammers actually get stopped — the police and platforms trace them through proper, legal channels. Pick what happened, and this points you to the right place and builds a report you can copy and send. Everything stays on your device.</p>
+    <div class="ipnote">ℹ️ <b>About "getting their IP":</b> you usually can't, and you shouldn't try. Modern attacks route through botnets and VPNs, so any IP you see is unreliable and often belongs to an innocent person. Report the incident with good evidence and let the authorities trace the real source the proper way.</div>
+
+    <h3 class="rsub">1. What happened?</h3>
+    <div id="rSituations" class="platform" role="group" aria-label="What happened"></div>
+    <p class="rnote" id="rNote" hidden></p>
+
+    <h3 class="rsub">2. Where to report it</h3>
+    <div id="rChannels" class="accounts"></div>
+
+    <h3 class="rsub">3. Build a report to send</h3>
+    <p class="hint">Fill in what you know (it all stays here). The more detail, the better the police and platform can act.</p>
+    <div class="rfields">
+      <label for="rPlatform">Platform or game</label>
+      <input id="rPlatform" type="text" placeholder="e.g. Xbox, Steam, Discord, Fortnite">
+      <label for="rUser">Their username or handle (if known)</label>
+      <input id="rUser" type="text" placeholder="e.g. FreeSkinz_99">
+      <label for="rWhat">The scam link or message</label>
+      <textarea id="rWhat" rows="3" placeholder="Paste the link or what they said"></textarea>
+      <label for="rWhen">When did it happen?</label>
+      <input id="rWhen" type="text" placeholder="e.g. 3 Dec 2026, around 7pm">
+      <label for="rAmount">Amount lost, if any</label>
+      <input id="rAmount" type="text" placeholder="e.g. £0, or £40 of V-Bucks">
+      <label for="rMore">Anything else</label>
+      <textarea id="rMore" rows="2" placeholder="Any other detail that helps"></textarea>
+    </div>
+    <div class="tools">
+      <button type="button" class="btn" id="rBuild">📝 Build my report</button>
+      <button type="button" class="btn ghost" id="rCopy" hidden>📋 Copy report</button>
+    </div>
+    <textarea id="rOut" class="doctext" rows="12" readonly hidden aria-label="Your report"></textarea>
+    <p class="small">Safe Gamer doesn't send this anywhere — you copy it and send it yourself through the official channels above. Never pay anyone who contacts you claiming to "recover" your account or money for a fee; that's a second scam.</p>
+  </section>
+
   <footer class="foot">
     <p><b>Safe Gamer is free and open.</b> It gives plain-English advice and checks that run on your own device. It doesn't scan your computer or replace your antivirus — Windows Defender already does that. It makes <i>you</i> harder to trick, which is how most attacks actually get stopped.</p>
     <p class="small">In the UK you can report scams to <a href="https://www.actionfraud.police.uk/" target="_blank" rel="noopener noreferrer">Action Fraud</a>. If an account is already stolen, use the platform's official "recover my account" page straight away.</p>
@@ -113,7 +151,7 @@
   </footer>
 </main>
 
-<script src="data.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="data.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -114,6 +114,19 @@ h3 { margin: 0 0 4px; font-size: 17px; }
 .anote { color: var(--muted); font-size: 14px; margin: 0; flex: 1; }
 .acard .btn { text-align: center; text-decoration: none; }
 
+/* report an attack */
+.ipnote { margin: 4px 0 14px; padding: 12px 14px; border-radius: 12px; font-size: 14.5px;
+  background: color-mix(in srgb, var(--accent2) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent2) 45%, var(--line)); }
+.rsub { margin: 18px 0 8px; font-size: 17px; }
+.rnote { margin: 4px 0 10px; padding: 10px 12px; border-radius: 10px; font-size: 14.5px;
+  background: color-mix(in srgb, var(--warn) 12%, transparent); border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.rfields { display: grid; gap: 4px 0; margin-bottom: 12px; }
+.rfields label { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.rfields input, .rfields textarea { font: inherit; color: var(--ink); background: #0e1626; border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 12px; width: 100%; font-family: inherit; }
+.awho { font-size: 13px; font-weight: 700; color: var(--accent2); margin: 0; }
+.aaction { font-size: 14px; font-weight: 700; color: var(--ink); margin: 2px 0 0; }
+
 /* recover steps */
 .steps { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
 .steps .step { padding-left: 4px; }

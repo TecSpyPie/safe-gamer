@@ -24,7 +24,7 @@
   /* ---------- tabs ---------- */
   function showTab(name) {
     for (const b of document.querySelectorAll(".tab")) b.setAttribute("aria-selected", String(b.dataset.tab === name));
-    for (const id of ["check", "phish", "quiz", "pw", "acct", "recover"]) $("tab-" + id).hidden = id !== name;
+    for (const id of ["check", "phish", "quiz", "pw", "acct", "recover", "report"]) $("tab-" + id).hidden = id !== name;
     if (name === "quiz") startQuiz();
   }
   document.getElementById("tabs").addEventListener("click", (e) => {
@@ -180,6 +180,58 @@
   /* ---------- recover ---------- */
   $("recover").replaceChildren(...D.RECOVER.map((s) => el("li", { class: "step" },
     el("b", { text: s.title }), el("span", { text: " — " + s.detail }))));
+
+  /* ---------- report an attack ---------- */
+  let rSit = null; // selected situation id
+  function channelCard(id) {
+    const c = D.REPORT_CHANNELS[id]; if (!c) return null;
+    return el("div", { class: "acard" },
+      el("h3", { text: c.name }),
+      el("p", { class: "awho", text: c.who }),
+      el("p", { class: "anote", text: c.detail }),
+      c.url ? el("a", { class: "btn", href: c.url, target: "_blank", rel: "noopener noreferrer", text: c.action + " ↗" })
+            : el("p", { class: "aaction", text: c.action }));
+  }
+  function renderReportChannels() {
+    const ids = rSit ? (D.REPORT_SITUATIONS.find((s) => s.id === rSit) || {}).channels || [] : Object.keys(D.REPORT_CHANNELS);
+    $("rChannels").replaceChildren(...ids.map(channelCard).filter(Boolean));
+  }
+  function renderReport() {
+    $("rSituations").replaceChildren(...D.REPORT_SITUATIONS.map((s) => el("button", {
+      type: "button", class: "pbtn", "aria-pressed": String(rSit === s.id),
+      text: s.label, onclick: () => { rSit = rSit === s.id ? null : s.id; renderReport(); } })));
+    const s = rSit && D.REPORT_SITUATIONS.find((x) => x.id === rSit);
+    $("rNote").hidden = !s; if (s) $("rNote").textContent = s.note;
+    renderReportChannels();
+  }
+  function buildReport() {
+    const v = (id) => $(id).value.trim();
+    const s = rSit && D.REPORT_SITUATIONS.find((x) => x.id === rSit);
+    const L = [];
+    L.push("CYBER INCIDENT / SCAM REPORT", "(prepared with Safe Gamer — safe-gamer.ample.run)", "");
+    L.push("What happened: " + (s ? s.label : "(not specified)"));
+    if (v("rPlatform")) L.push("Platform or game: " + v("rPlatform"));
+    if (v("rUser")) L.push("Their username/handle: " + v("rUser"));
+    if (v("rWhen")) L.push("When: " + v("rWhen"));
+    if (v("rAmount")) L.push("Amount lost: " + v("rAmount"));
+    if (v("rWhat")) L.push("", "The scam link or message:", v("rWhat"));
+    if (v("rMore")) L.push("", "Other details:", v("rMore"));
+    L.push("", "Note: I could not obtain the attacker's IP address. Modern attacks route through botnets and VPNs, so a victim-visible IP is unreliable. I'm asking that the platform and ISP logs be checked through the proper legal process.");
+    if (s && s.channels.length) L.push("", "Reporting to: " + s.channels.map((id) => (D.REPORT_CHANNELS[id] || {}).name).filter(Boolean).join(", ") + ".");
+    L.push("", "Name: ____________________");
+    const out = $("rOut");
+    out.value = L.join("\n"); out.hidden = false; $("rCopy").hidden = false;
+  }
+  async function copyReport(btn) {
+    const t = $("rOut"); if (t.hidden) return;
+    let ok = false;
+    try { await navigator.clipboard.writeText(t.value); ok = true; } catch { t.focus(); t.select(); }
+    btn.textContent = ok ? "✓ Copied" : "Select all and copy";
+    setTimeout(() => { btn.textContent = "📋 Copy report"; }, 2500);
+  }
+  $("rBuild").addEventListener("click", buildReport);
+  $("rCopy").addEventListener("click", (e) => copyReport(e.currentTarget));
+  renderReport();
 
   /* ---------- go ---------- */
   renderChecklist();
