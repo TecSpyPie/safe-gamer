@@ -138,3 +138,11 @@ h3 { margin: 0 0 4px; font-size: 17px; }
 .credit { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 
 @media (max-width: 560px) { .top h1 { font-size: 26px; } }
+
+/* App bar (links back to the landing) */
+.appbar { max-width: 860px; margin: 0 auto; padding: 14px 18px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.appbrand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: 18px; }
+.appbrand svg { color: var(--accent); }
+.appbrand b { color: var(--accent); }
+.homelink { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+.homelink:hover { color: var(--ink); border-color: var(--accent2); }
