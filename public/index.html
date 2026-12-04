@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Free tool to help gamers avoid scams and account hacks. No sign-up, nothing tracked, open source.">
 <meta name="twitter:image" content="https://safe-gamer.ample.run/og.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="appbar">
@@ -32,6 +32,20 @@
 <section class="top">
   <h1>Your security dashboard</h1>
   <p class="tag">Work through each section to lock down your accounts and PC. Free, and nothing you type here ever leaves your device.</p>
+  <div class="dash level-low" id="dash">
+    <div class="ring" role="img" aria-labelledby="ringPct dashStatus">
+      <svg viewBox="0 0 120 120" width="112" height="112">
+        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+        <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" transform="rotate(-90 60 60)" stroke-dasharray="327" stroke-dashoffset="327"></circle>
+        <text class="ring-pct" id="ringPct" x="60" y="58">0%</text>
+        <text class="ring-lbl" x="60" y="80">done</text>
+      </svg>
+    </div>
+    <div class="dash-info">
+      <p class="dash-status" id="dashStatus">Let's lock it down</p>
+      <p class="dash-sub" id="dashSub">Tick off your checklist below to raise your protection level.</p>
+    </div>
+  </div>
 </section>
 
 <div class="dlbar">
@@ -188,6 +202,6 @@
 </main>
 
 <script src="data.js?v=4"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

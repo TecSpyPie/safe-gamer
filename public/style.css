@@ -146,3 +146,23 @@ h3 { margin: 0 0 4px; font-size: 17px; }
 .appbrand b { color: var(--accent); }
 .homelink { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
 .homelink:hover { color: var(--ink); border-color: var(--accent2); }
+
+/* Protection dashboard meter (honest: driven by real checklist progress) */
+.dash { max-width: 860px; margin: 14px auto 0; padding: 16px 18px; display: flex; align-items: center; gap: 18px; background: linear-gradient(180deg, var(--panel), #0e1626); border: 1px solid var(--line); border-radius: 16px; }
+.ring { flex: none; width: 112px; height: 112px; }
+.ring svg { width: 112px; height: 112px; }
+.ring-bg { fill: none; stroke: var(--line); stroke-width: 10; }
+.ring-fg { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset .6s ease, stroke .3s ease; }
+.ring-pct, .ring-lbl { text-anchor: middle; }
+.ring-pct { font-size: 26px; font-weight: 800; fill: var(--ink); }
+.ring-lbl { font-size: 12px; fill: var(--muted); }
+.dash-info { min-width: 0; }
+.dash-status { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+.dash-sub { margin: 0; color: var(--muted); font-size: 14.5px; }
+.dash.level-low .ring-fg { stroke: var(--danger); }
+.dash.level-low .dash-status { color: var(--danger); }
+.dash.level-mid .ring-fg { stroke: var(--warn); }
+.dash.level-mid .dash-status { color: var(--warn); }
+.dash.level-high .ring-fg { stroke: var(--accent); }
+.dash.level-high .dash-status { color: var(--accent); }
+@media (max-width: 560px) { .ring, .ring svg { width: 92px; height: 92px; } .dash-status { font-size: 18px; } }

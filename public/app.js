@@ -34,6 +34,21 @@
   /* ---------- checklist ---------- */
   let plat = store.get("plat", "pc");
   const ticked = () => store.get("ticks", {});
+  const RING_C = 327; // circumference, 2·π·r with r=52
+  // Honest protection meter: driven only by how many checklist steps the user has actually ticked.
+  function updateMeter(done, total) {
+    const dash = $("dash"); if (!dash) return;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    const fg = $("ringFg"); if (fg) fg.setAttribute("stroke-dashoffset", String(RING_C * (1 - pct / 100)));
+    $("ringPct").textContent = pct + "%";
+    let level = "low", status = "Let's lock it down", sub = "Tick off your checklist below to raise your protection level.";
+    if (pct === 100) { level = "high"; status = "Well protected 🛡️"; sub = `All ${total} steps done — you're a hard target now.`; }
+    else if (pct >= 50) { level = "mid"; status = "Getting there"; sub = `${done} of ${total} steps done — keep going.`; }
+    else if (pct > 0) { level = "low"; status = "Making a start"; sub = `${done} of ${total} steps done — a few quick wins left.`; }
+    dash.className = "dash level-" + level;
+    $("dashStatus").textContent = status;
+    $("dashSub").textContent = sub;
+  }
   function renderChecklist() {
     for (const b of document.querySelectorAll(".pbtn")) b.setAttribute("aria-pressed", String(b.dataset.plat === plat));
     const items = D.CHECKLIST.filter((it) => it.platforms.includes("all") || it.platforms.includes(plat));
@@ -43,6 +58,7 @@
       ? `All ${items.length} done — nice work. You're a hard target now. 🛡️`
       : `${done} of ${items.length} done`;
     $("progress").className = "progress" + (done === items.length ? " all" : "");
+    updateMeter(done, items.length);
     $("checklist").replaceChildren(...items.map((it) => {
       const on = !!marks[it.id];
       return el("li", { class: "citem" + (on ? " on" : "") },
