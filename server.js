@@ -46,7 +46,8 @@ const server = http.createServer((req, res) => {
 
   // Resolve the request to a file inside ROOT, never outside it.
   let rel = decodeURIComponent(url.pathname);
-  if (rel === "/") rel = "/index.html";
+  if (rel === "/") rel = "/home.html";
+  else if (rel === "/app" || rel === "/app.html") rel = "/index.html";
   const filePath = path.join(ROOT, rel);
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) return send(res, 403, "Forbidden");
 
