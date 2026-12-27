@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="Free tool to help gamers avoid scams and account hacks. No sign-up, nothing tracked, open source.">
 <meta name="twitter:image" content="https://safe-gamer.ample.run/og.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="appbar">
@@ -56,6 +56,7 @@
 <nav class="tabs" id="tabs" aria-label="Sections">
   <button type="button" class="tab" data-tab="check" aria-selected="true">✅ My checklist</button>
   <button type="button" class="tab" data-tab="phish">🔗 Check a link</button>
+  <button type="button" class="tab" data-tab="scam">💬 Scam check</button>
   <button type="button" class="tab" data-tab="quiz">🎯 Spot the fake</button>
   <button type="button" class="tab" data-tab="pw">🔑 Password check</button>
   <button type="button" class="tab" data-tab="acct">🔐 Secure my accounts</button>
@@ -89,6 +90,19 @@
     </form>
     <div id="phishResult" class="result" hidden></div>
     <p class="small">This checks how a link is built. It can spot look-alike and disguised addresses, but it can't promise a site is safe — when in doubt, go to the official app or website yourself.</p>
+  </section>
+
+  <!-- SCAM CHECK -->
+  <section class="panel" id="tab-scam" hidden>
+    <h2>Is this message a scam?</h2>
+    <p class="hint">Got a weird DM or offer — on Discord, Steam, Xbox, anywhere? Paste the whole message (links and all) and this tells you if it matches a known scam, what they're really after, and what to do. It all runs on your device — nothing is sent or saved.</p>
+    <form id="scamForm" autocomplete="off">
+      <label class="sr" for="scamInput">Message to check</label>
+      <textarea id="scamInput" rows="4" placeholder="Paste the message here, e.g. “yo vote for my team bro, just sign in with steam: steamcommunLty.com/vote”"></textarea>
+      <button type="submit" class="btn">Check this message</button>
+    </form>
+    <div id="scamResult" class="result" hidden></div>
+    <p class="small">This spots known scam patterns and dodgy links. It can't catch every trick, so if anything feels off: don't click, and open the official app or website yourself.</p>
   </section>
 
   <!-- QUIZ -->
@@ -201,7 +215,7 @@
   </footer>
 </main>
 
-<script src="data.js?v=4"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

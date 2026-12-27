@@ -137,9 +137,78 @@ window.SG_DATA = (function () {
       detail: "Tell your internet provider — they can sometimes change your IP address or add protection. Keeping your router firewall on and using a VPN helps too." },
   };
 
+  // Scam check: known scam "playbooks" aimed at gamers (2026). The checker scans a pasted
+  // message; a pattern fires if ANY of its regexes match. All matching is done on-device.
+  const SCAM_PATTERNS = [
+    { id: "nitro", name: "“Free Discord Nitro” bait", emoji: "🎁",
+      want: "Your Discord (or Steam) login — the “free Nitro” is just the hook.",
+      match: [/nitro/i],
+      flags: [
+        "Real Nitro is never handed out by a stranger's DM that makes you log in on another site.",
+        "Steam and Discord are different companies — one doesn't give away the other's stuff.",
+      ],
+      todo: ["Don't click the link or log in.", "Block and report the sender.", "If you already logged in: change that password and turn on 2FA right now."] },
+    { id: "vote", name: "“Vote for my team” trap", emoji: "🗳️",
+      want: "Your Steam login, via a fake Steam page you're sent to “vote” on.",
+      match: [/vote (for )?(my|our) (team|clan)/i, /\bvote\b[^.]{0,40}\bteam\b/i, /support my team.*(link|vote)/i],
+      flags: [
+        "The “friend” asking is often an already-hacked account.",
+        "The vote link leads to a fake Steam login that steals your details.",
+      ],
+      todo: ["Don't open the link. Message your friend another way to check it's really them.", "Never log in through a link someone sends — go to Steam yourself.", "Report and block if it's a stranger."] },
+    { id: "playtest", name: "“Playtest / beta access” malware lure", emoji: "🎮",
+      want: "To get you to download malware (an info-stealer) and grab your accounts.",
+      match: [/play ?test/i, /\bbeta\b[^.]{0,30}(access|test|key|invite)/i, /test (my|our|this) (new )?game/i, /alpha (access|key|test|build)/i, /download[^.]{0,30}(game|build|installer)/i],
+      flags: [
+        "“Download and test my unreleased game” is a common way to spread account-stealing malware.",
+        "The file or installer is the trap — it runs a stealer the moment you open it.",
+      ],
+      todo: ["Don't download or run anything they send.", "Only install games from official stores (Steam, Epic, console store).", "If you ran it: disconnect, run a full Windows Defender scan, then change passwords from a clean device."] },
+    { id: "skin", name: "“Free skin / knife / inventory” giveaway", emoji: "🔪",
+      want: "Your Steam login or a one-sided trade that empties your inventory.",
+      match: [/(knife|skin|skins|inventory|case|cases|loot)[^.]{0,40}(free|giving|give ?away|giveaway|don'?t need|do not need|pick|yours|gift|claim|take it|have it)/i, /(free|giveaway|claim)[^.]{0,30}(skin|knife|case|loot)/i, /(don'?t need|have my|take my|you can have|giving away)[^.]{0,20}(knife|skin|skins|stuff|inventory|loot)/i, /quitting[^.]{0,40}(giving|inventory|skins|knife|stuff|have)/i],
+      flags: [
+        "“I'm quitting, have my skins” and “pick a knife” are classic bait.",
+        "They either steal your login on a fake site, or trick you into a trade where you get nothing back.",
+      ],
+      todo: ["Don't log in anywhere they link.", "Never accept “free” high-value trades from strangers.", "Report and block."] },
+    { id: "support", name: "Fake Steam/game “Support” or “moderator”", emoji: "🛟",
+      want: "Your password or 2FA code, by pretending your account is in trouble.",
+      match: [/(steam|game|server|discord|xbox|epic) (support|moderator|admin|staff|team)/i, /you('| ?a)?ve been reported/i, /report(ed)? (you|your account)/i, /account[^.]{0,30}(suspend|ban|lock|under review|flagged)/i, /verify[^.]{0,20}(to avoid|or) (ban|suspension|lock)/i],
+      flags: [
+        "Steam Support never contacts you through Discord or Steam chat and asks for your password.",
+        "Real staff never need your password or 2FA/Steam Guard code — ever.",
+      ],
+      todo: ["Don't give any password, code or details.", "Check your account only by opening the official app/site yourself.", "Report the imposter and block them."] },
+    { id: "verify", name: "Fake “verify / confirm your account” page", emoji: "🔐",
+      want: "Your login details, typed into a page that looks official but isn't.",
+      match: [/verif(y|ication)/i, /confirm your (account|identity|login|details)/i, /re-?(login|verify|confirm)/i, /log ?in to (confirm|verify|continue|claim)/i, /captcha[^.]{0,30}(verify|human)/i],
+      flags: [
+        "Fake login/verification pages are the #1 way accounts get stolen.",
+        "A real service won't make you “re-verify” through a link in a DM.",
+      ],
+      todo: ["Don't type your login into a page you reached from a link.", "Go to the official app or website yourself and check there.", "If you entered details: change the password and turn on 2FA now."] },
+    { id: "money", name: "Gift card / crypto / “double your money”", emoji: "💸",
+      want: "Your money, gift-card codes, or crypto — none of it comes back.",
+      match: [/gift ?card/i, /\b(bitcoin|btc|crypto|ethereum|eth|usdt)\b/i, /cash ?app/i, /double your (money|crypto|coins|deposit)/i, /(send|pay)[^.]{0,20}(to (claim|unlock|receive))/i],
+      flags: [
+        "“Send a bit to get more back”, gift-card codes, and crypto “doublers” are always scams.",
+        "Once a gift-card code or crypto is sent, it's gone — there's no reversing it.",
+      ],
+      todo: ["Never send money, crypto or gift-card codes to unlock a “prize”.", "Ignore and block.", "If you paid by card, call your bank on 159 straight away."] },
+    { id: "urgency", name: "Pressure / “act now or lose your account”", emoji: "⏳",
+      want: "To panic you into acting before you think — usually paired with one of the scams above.",
+      match: [/within 24 ?h(ou)?rs?/i, /act (now|fast|immediately)/i, /urgent/i, /final warning/i, /account (will be|is going to be|is) (locked|suspended|deleted|banned|closed)/i, /last chance/i],
+      flags: [
+        "Manufactured urgency (“24 hours or it's deleted!”) is designed to stop you checking.",
+        "Real platforms give you time and never pressure you through a DM.",
+      ],
+      todo: ["Slow down — urgency is the scam.", "Don't act on the message; check your account the official way.", "When in doubt, do nothing and ask someone you trust."] },
+  ];
+
   const COMMON_PASSWORDS = ["123456", "password", "123456789", "12345678", "qwerty", "111111",
     "123123", "abc123", "password1", "iloveyou", "admin", "letmein", "welcome", "monkey", "dragon",
     "football", "gamer", "minecraft", "fortnite", "xbox", "playstation", "roblox", "pokemon"];
 
-  return { CHECKLIST, ACCOUNTS, QUIZ, RECOVER, REPORT_SITUATIONS, REPORT_CHANNELS, COMMON_PASSWORDS };
+  return { CHECKLIST, ACCOUNTS, QUIZ, RECOVER, REPORT_SITUATIONS, REPORT_CHANNELS, COMMON_PASSWORDS, SCAM_PATTERNS };
 })();

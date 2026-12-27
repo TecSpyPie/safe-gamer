@@ -24,7 +24,7 @@
   /* ---------- tabs ---------- */
   function showTab(name) {
     for (const b of document.querySelectorAll(".tab")) b.setAttribute("aria-selected", String(b.dataset.tab === name));
-    for (const id of ["check", "phish", "quiz", "pw", "acct", "vpn", "recover", "report"]) $("tab-" + id).hidden = id !== name;
+    for (const id of ["check", "phish", "scam", "quiz", "pw", "acct", "vpn", "recover", "report"]) $("tab-" + id).hidden = id !== name;
     if (name === "quiz") startQuiz();
   }
   document.getElementById("tabs").addEventListener("click", (e) => {
@@ -112,6 +112,56 @@
         el("li", { class: n.bad ? "pbad" : "pmild", text: (n.bad ? "❌ " : "• ") + n.text }))));
   }
   $("phishForm").addEventListener("submit", (e) => { e.preventDefault(); renderInspect(inspect($("urlInput").value)); });
+
+  /* ---------- scam message check ---------- */
+  // Pull any web addresses out of pasted text, so we can inspect the link too.
+  function findUrls(text) {
+    const m = text.match(/\b(?:https?:\/\/)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?:\/[^\s]*)?/gi) || [];
+    const out = [];
+    for (let s of m) { s = s.replace(/[)\].,>"'!?]+$/, ""); if (/\.[a-z]{2,}/i.test(s) && !out.includes(s)) out.push(s); }
+    return out;
+  }
+  // Match the pasted message against known scam playbooks, and inspect any link in it.
+  function analyseScam(text) {
+    const t = (text || "").trim();
+    if (!t) return null;
+    const matched = (D.SCAM_PATTERNS || []).filter((p) => p.match.some((re) => re.test(t)));
+    const urls = findUrls(t);
+    let link = null;
+    for (const u of urls) { const r = inspect(u); if (r && r.ok) { link = r; if (r.notes.some((n) => n.bad) || r.isIp) break; } }
+    return { matched, link, hadLink: urls.length > 0 };
+  }
+  function renderScam(res) {
+    const box = $("scamResult"); box.hidden = false;
+    if (!res) { box.className = "result"; box.replaceChildren(el("p", { text: "Paste a message to check it." })); return; }
+    const linkBad = res.link && (res.link.notes.some((n) => n.bad) || res.link.isIp);
+    const danger = res.matched.length > 0 || linkBad;
+    box.className = "result " + (danger ? "bad" : "ok");
+    const kids = [el("p", { class: "verdictline",
+      text: danger ? "⚠️ This looks like a scam. Here's why:" : (res.hadLink ? "No known scam pattern spotted — but stay careful." : "No known scam pattern spotted.") })];
+    for (const p of res.matched) {
+      kids.push(el("div", { class: "scamhit" },
+        el("p", { class: "realdom" }, (p.emoji ? p.emoji + " " : ""), el("b", { text: p.name })),
+        el("p", { text: "What they're after: " + p.want }),
+        el("ul", { class: "pnotes" }, p.flags.map((f) => el("li", { class: "pbad", text: "❌ " + f }))),
+        el("p", { class: "scamtodo" }, el("b", { text: "What to do:" })),
+        el("ul", { class: "pnotes" }, p.todo.map((d) => el("li", { class: "pmild", text: "• " + d })))));
+    }
+    if (res.link) {
+      kids.push(el("div", { class: "scamhit" },
+        el("p", { class: "realdom" }, "🔗 The link in this message really goes to: ", el("b", { text: res.link.registrable })),
+        res.link.notes.length
+          ? el("ul", { class: "pnotes" }, res.link.notes.map((n) => el("li", { class: n.bad ? "pbad" : "pmild", text: (n.bad ? "❌ " : "• ") + n.text })))
+          : el("p", { class: "small", text: "Nothing unusual in how the link is built — but a tidy-looking link can still be a fake, so don't log in through it." })));
+    }
+    if (!danger) {
+      kids.push(el("ul", { class: "pnotes" },
+        el("li", { class: "pmild", text: "• No match doesn't mean it's safe — new scams appear all the time." }),
+        el("li", { class: "pmild", text: "• Never log in through a link someone sent you. Open the official app or website yourself." })));
+    }
+    box.replaceChildren(...kids);
+  }
+  $("scamForm").addEventListener("submit", (e) => { e.preventDefault(); renderScam(analyseScam($("scamInput").value)); });
 
   /* ---------- quiz ---------- */
   let qOrder = [], qi = 0, qScore = 0, qAnswered = false;

@@ -166,3 +166,14 @@ h3 { margin: 0 0 4px; font-size: 17px; }
 .dash.level-high .ring-fg { stroke: var(--accent); }
 .dash.level-high .dash-status { color: var(--accent); }
 @media (max-width: 560px) { .ring, .ring svg { width: 92px; height: 92px; } .dash-status { font-size: 18px; } }
+
+/* Scam check result blocks */
+.scamhit{border-top:1px solid rgba(255,255,255,.12);margin-top:12px;padding-top:12px}
+.scamhit:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.scamtodo{margin:10px 0 2px}
+#scamInput{width:100
+/* Scam check result blocks */
+.scamhit{border-top:1px solid rgba(255,255,255,.12);margin-top:12px;padding-top:12px}
+.scamhit:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.scamtodo{margin:10px 0 2px}
+#scamInput{width:100%;box-sizing:border-box}
